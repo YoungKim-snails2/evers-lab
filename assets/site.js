@@ -1,4 +1,4 @@
-/* WONDER Lab 공통 스크립트: 테마 주입, 언어 전환, 헤더/푸터, 페이지별 렌더링 */
+/* EVERS Lab 공통 스크립트: 테마 주입, 언어 전환, 헤더/푸터, 페이지별 렌더링 */
 (function () {
   "use strict";
 
@@ -29,14 +29,14 @@
   /* ── 언어 ───────────────────────────── */
   var LANG = "ko";
   function loadLang() {
-    try { LANG = localStorage.getItem("wonder-lang") || "ko"; } catch (e) { LANG = "ko"; }
+    try { LANG = localStorage.getItem("evers-lang") || "ko"; } catch (e) { LANG = "ko"; }
     if (LANG !== "ko" && LANG !== "en") LANG = "ko";
     document.documentElement.setAttribute("data-lang", LANG);
     document.documentElement.setAttribute("lang", LANG);
   }
   function toggleLang() {
     LANG = LANG === "ko" ? "en" : "ko";
-    try { localStorage.setItem("wonder-lang", LANG); } catch (e) {}
+    try { localStorage.setItem("evers-lang", LANG); } catch (e) {}
     document.documentElement.setAttribute("data-lang", LANG);
     document.documentElement.setAttribute("lang", LANG);
     var b = document.getElementById("lang-toggle");
@@ -69,7 +69,7 @@
   function pageTitle() {
     var here = currentFile();
     var item = (S.nav || []).filter(function (n) { return n.href === here; })[0];
-    var lab = (S.lab && S.lab.short) || "WONDER Lab";
+    var lab = (S.lab && S.lab.short) || "EVERS Lab";
     return item && here !== "index.html" ? t(item.label) + " · " + lab : lab;
   }
   function renderHeader() {
@@ -92,7 +92,15 @@
   function renderFooter() {
     var el = document.getElementById("site-footer");
     if (!el) return;
-    el.innerHTML = '<div class="wrap"><span>' + bi(S.footer) + "</span><span>" + esc(S.lab.acronym || "") + "</span></div>";
+    var c = S.contact || {};
+    var em = c.email ? (typeof c.email === "string" ? c.email : c.email.user + "@" + c.email.domain) : "";
+    el.innerHTML = '<div class="wrap footer-grid">' +
+      '<div><div class="footer-name">' + esc(S.lab.short) + ' · ' + bi(S.lab.full) + '</div>' +
+      '<div class="footer-sub">' + esc(S.lab.acronym || "") + '</div></div>' +
+      '<div class="footer-contact">' + (c.address ? '<div>' + bi(c.address) + '</div>' : '') +
+      (c.phone ? '<div>Tel. ' + esc(c.phone) + '</div>' : '') +
+      (em ? '<div><a href="' + safeUrl("mailto:" + em) + '">' + esc(em) + '</a></div>' : '') +
+      '<div>' + bi(S.footer) + '</div></div></div>';
   }
 
   /* ── 페이지: 홈 ───────────────────────── */
@@ -104,11 +112,27 @@
     }).join("");
     var rc = document.getElementById("recruit");
     if (rc && S.recruit) {
-      rc.innerHTML = "<div><h2>" + bi(S.recruit.title) + "</h2><p>" + bi(S.recruit.body) + "</p></div>" +
+      var rcEm = S.recruit.contact ? S.recruit.contact.user + "@" + S.recruit.contact.domain : "";
+      rc.innerHTML = "<div><h2>" + bi(S.recruit.title) + "</h2><p>" + bi(S.recruit.body) + "</p>" +
+        (rcEm ? '<p class="recruit-contact">' + bi({ ko: "문의: ", en: "Contact: " }) + '<a href="' + safeUrl("mailto:" + rcEm) + '">' + esc(rcEm) + "</a></p>" : "") + "</div>" +
         '<a class="btn" href="' + esc(safeUrl(S.recruit.url)) + '" target="_blank" rel="noopener">' + bi(S.recruit.linkLabel) + "</a>";
     }
     var h = document.getElementById("hero-title");
     if (h) h.innerHTML = "<h1>" + esc(S.lab.short) + "</h1><p>" + bi(S.lab.full) + "</p>";
+    // 최근 소식 3건
+    var ln = document.getElementById("latest-news");
+    if (ln) {
+      var items = (window.NEWS || []).slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); }).slice(0, 3);
+      ln.innerHTML = items.length ? '<ul class="latest-list">' + items.map(function (n) {
+        return '<li><time datetime="' + esc(n.date) + '">' + esc(n.date) + '</time><a href="news.html">' + bi(n.title) + "</a></li>";
+      }).join("") + "</ul>" : '<p class="empty">' + bi({ ko: "등록된 소식이 없습니다.", en: "No news yet." }) + "</p>";
+    }
+    // 협력 네트워크
+    var pt = document.getElementById("partners");
+    if (pt && S.partners && S.partners.items && S.partners.items.length) {
+      pt.innerHTML = '<div class="section-title"><h2>' + bi(S.partners.title) + '</h2></div><div class="partner-row">' +
+        S.partners.items.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>";
+    }
   }
 
   /* ── 페이지: 연구 ───────────────────────── */
@@ -123,14 +147,30 @@
     }).join("");
   }
 
+  function renderFacilities() {
+    var el = document.getElementById("facilities");
+    if (!el) return;
+    var F = window.FACILITIES || [];
+    if (!F.length) { el.hidden = true; return; }
+    el.innerHTML = '<div class="section-title"><h2>' + bi({ ko: "연구 장비 · 인프라", en: "Facilities" }) + '</h2></div>' +
+      '<div class="table-scroll"><table class="plain-table"><thead><tr><th>' + bi({ ko: "장비", en: "Equipment" }) + "</th><th>" + bi({ ko: "용도·사양", en: "Purpose / spec" }) + "</th></tr></thead><tbody>" +
+      F.map(function (f) { return "<tr><td>" + bi(f.name) + "</td><td>" + bi(f.spec) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+
   /* ── 페이지: 성과 ───────────────────────── */
   function boldMe(authors) {
-    var s = esc(authors);
+    var s = esc(authors).replace(/\*/g, '<sup class="mk">*</sup>').replace(/#/g, '<sup class="mk">#</sup>');
     (S.myNames || []).forEach(function (n) {
       var e = esc(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       s = s.replace(new RegExp(e, "g"), "<b>" + esc(n) + "</b>");
     });
     return s;
+  }
+  function metrics(it) {
+    var m = [];
+    if (it.if) m.push("IF " + esc(it.if));
+    if (it.jcr) m.push(esc(it.jcr));
+    return m.length ? ' <span class="metric">' + m.join(" · ") + "</span>" : "";
   }
   function links(item) {
     var out = [];
@@ -150,16 +190,20 @@
   function renderPublications() {
     var P = window.PUBLICATIONS;
     if (!P || !document.getElementById("pub-international")) return;
-    renderList("pub-international", P.international, function (it) {
-      return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.journal) + "</em>, " + esc(it.year) + "." + links(it);
-    });
-    renderList("pub-domestic", P.domestic, function (it) {
-      return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.journal) + "</em>, " + esc(it.year) + "." + links(it);
-    });
+    var jf = function (it) { return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.journal) + "</em>, " + esc(it.year) + "." + metrics(it) + links(it); };
+    renderList("pub-international", P.international, jf);
+    var ur = document.getElementById("sec-underreview");
+    if (ur) { if (P.underReview && P.underReview.length) renderList("pub-underreview", P.underReview, jf); else ur.hidden = true; }
+    var bk = document.getElementById("sec-books");
+    if (bk) { if (P.books && P.books.length) renderList("pub-books", P.books, function (it) {
+      return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.publisher || it.journal || "") + "</em>, " + esc(it.year) + "." + links(it); }); else bk.hidden = true; }
+    renderList("pub-domestic", P.domestic, jf);
     renderList("pub-patents", P.patents, function (it) {
       return boldMe(it.inventors) + ", " + esc(it.title) + ", " + esc(it.number) + " (" + bi(it.status) + "), " + esc(it.year) + "." + links(it);
     });
-    renderList("pub-conferences", P.conferences, function (it) {
+    var cs = document.getElementById("conferences");
+    if (cs && !(P.conferences && P.conferences.length)) { cs.hidden = true; var cl = document.querySelector('.pub-nav a[href="#conferences"]'); if (cl) cl.hidden = true; }
+    else renderList("pub-conferences", P.conferences, function (it) {
       return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.venue) + "</em>, " + esc(it.year) + "." + links(it);
     });
   }
@@ -175,7 +219,11 @@
       "<div><h3>" + bi(pi.name) + '</h3><p class="pi-title">' + bi(pi.title) + "</p>" +
       "<h4>" + bi({ ko: "약력", en: "Biography" }) + "</h4><ul>" + (pi.bio || []).map(function (b) { return "<li>" + bi(b) + "</li>"; }).join("") + "</ul>" +
       "<h4>" + bi({ ko: "연구 관심사", en: "Research Interests" }) + "</h4><ul>" + (pi.interests || []).map(function (b) { return "<li>" + bi(b) + "</li>"; }).join("") + "</ul>" +
-      "<h4>" + bi({ ko: "연락처", en: "Contact" }) + '</h4><p id="pi-email"></p></div>';
+      (pi.awards && pi.awards.length ? "<h4>" + bi({ ko: "수상", en: "Awards" }) + "</h4><ul>" + pi.awards.map(function (b) { return "<li>" + bi(b) + "</li>"; }).join("") + "</ul>" : "") +
+      (pi.activities && pi.activities.length ? "<h4>" + bi({ ko: "학회 · 편집 활동", en: "Professional Activities" }) + "</h4><ul>" + pi.activities.map(function (b) { return "<li>" + bi(b) + "</li>"; }).join("") + "</ul>" : "") +
+      (pi.lectures && pi.lectures.length ? "<h4>" + bi({ ko: "강의", en: "Teaching" }) + "</h4><ul>" + pi.lectures.map(function (b) { return "<li>" + bi(b) + "</li>"; }).join("") + "</ul>" : "") +
+      "<h4>" + bi({ ko: "연락처", en: "Contact" }) + '</h4><p id="pi-email"></p>' +
+      (pi.links && pi.links.length ? '<p class="pi-links">' + pi.links.map(function (l) { return '<a href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("") + "</p>" : "") + "</div>";
     // 이메일은 데이터에 분리 저장하고 여기서만 조합 (단순 스크래핑 완화)
     var em = pi.email, emEl = document.getElementById("pi-email");
     if (em && emEl) {
@@ -183,11 +231,24 @@
       var a = document.createElement("a"); a.href = safeUrl("mailto:" + addr); a.textContent = addr; emEl.appendChild(a);
     }
 
+    var nt = document.getElementById("members-note");
+    if (nt) { if (M.note && (M.note.ko || M.note.en)) nt.innerHTML = bi(M.note); else nt.hidden = true; }
+    function person(s) {
+      var meta = [];
+      if (s.school && (s.school.ko || s.school.en)) meta.push(bi(s.school));
+      if (s.degree) meta.push(bi(s.degree));
+      return '<article class="person"><img src="' + esc(safeUrl(s.photo)) + '" alt=""><h3>' + bi(s.name) + '</h3><p class="meta">' + meta.join(" · ") + "</p>" +
+        (s.coadvisor ? '<p class="meta">' + bi(s.coadvisor) + "</p>" : "") +
+        (s.topic && (s.topic.ko || s.topic.en) ? '<p class="topic">' + bi(s.topic) + "</p>" : "") + "</article>";
+    }
     var st = document.getElementById("students");
     if (st) {
-      st.innerHTML = (M.students && M.students.length) ? M.students.map(function (s) {
-        return '<article class="person"><img src="' + esc(safeUrl(s.photo)) + '" alt=""><h3>' + bi(s.name) + '</h3><p class="meta">' + bi(s.school) + " · " + bi(s.degree) + '</p><p class="topic">' + bi(s.topic) + "</p></article>";
-      }).join("") : '<p class="empty">' + bi({ ko: "재학생 정보가 아직 없습니다.", en: "No current students listed yet." }) + "</p>";
+      st.innerHTML = (M.students && M.students.length) ? M.students.map(person).join("") : '<p class="empty">' + bi({ ko: "재학생 정보가 아직 없습니다.", en: "No current students listed yet." }) + "</p>";
+    }
+    var inSec = document.getElementById("sec-interns"), inEl = document.getElementById("interns");
+    if (inSec && inEl) {
+      if (M.interns && M.interns.length) inEl.innerHTML = M.interns.map(person).join("");
+      else inSec.hidden = true;
     }
     var al = document.getElementById("alumni");
     if (al) {
@@ -211,12 +272,21 @@
     }).join("") + "</ul>";
   }
 
+  function renderAlbum() {
+    var el = document.getElementById("album");
+    if (!el) return;
+    var A = (window.ALBUM || []).slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+    if (!A.length) { el.hidden = true; return; }
+    el.innerHTML = '<div class="section-title"><h2>' + bi({ ko: "앨범", en: "Album" }) + '</h2></div><div class="album-grid">' +
+      A.map(function (a) { return '<figure><img src="' + esc(safeUrl(a.image)) + '" alt=""><figcaption><time>' + esc(a.date) + "</time>" + bi(a.caption) + "</figcaption></figure>"; }).join("") + "</div>";
+  }
+
   /* ── 실행 ───────────────────────────── */
   applyTheme();
   loadLang();
   document.addEventListener("DOMContentLoaded", function () {
     renderHeader(); renderFooter();
-    renderHome(); renderResearch(); renderPublications(); renderMembers(); renderNews();
+    renderHome(); renderResearch(); renderFacilities(); renderPublications(); renderMembers(); renderNews(); renderAlbum();
     document.title = pageTitle();
   });
 })();

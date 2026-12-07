@@ -1,4 +1,4 @@
-/* WONDER Lab — 절제된 투톤 테마. 색상은 config/theme.js 에서 계산되어 :root 변수로 주입됩니다. */
+/* EVERS Lab — 절제된 투톤 테마. 색상은 config/theme.js 에서 계산되어 :root 변수로 주입됩니다. */
 :root {
   --main:  #002060;
   --mid:   #8FA6CF;
@@ -146,7 +146,8 @@ main.home { padding-top: 0; }
 .pi-block li::marker { color: var(--mid); }
 @media (max-width: 640px) { .pi-block { grid-template-columns: 1fr; } .pi-block img { max-width: 220px; } }
 
-.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 24px; }
+.person img { max-width: 160px; }
 .person { text-align: left; }
 .person img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); margin-bottom: 10px; }
 .person h3 { font-size: 1rem; }
@@ -173,3 +174,36 @@ main.home { padding-top: 0; }
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ── 추가 섹션 ─────────────────────────── */
+.section-title .more { margin-left: auto; font-size: 0.85rem; color: var(--muted); }
+.section-title .more:hover { color: var(--main); }
+.latest-list { list-style: none; margin: 0; padding: 0; }
+.latest-list li { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.latest-list time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.latest-list a { color: var(--ink); }
+.latest-list a:hover { color: var(--main); }
+@media (max-width: 520px) { .latest-list li { grid-template-columns: 1fr; gap: 2px; } }
+.partner-row { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.partner-row span { font-size: 0.85rem; color: var(--muted); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; }
+.recruit-contact { margin-top: 6px; font-size: 0.9rem; color: var(--muted); }
+.plain-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.plain-table th, .plain-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.plain-table th { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.legend { font-size: 0.82rem; color: var(--muted); margin: -20px 0 28px; }
+sup.mk { color: var(--main); font-weight: 700; font-size: 0.75em; }
+.metric { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.pi-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.pi-links a { font-size: 0.8rem; border: 1px solid var(--mid); padding: 2px 10px; border-radius: 999px; }
+.pi-links a:hover { background: var(--main); color: var(--white); text-decoration: none; }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+.footer-name { color: var(--ink); font-weight: 600; }
+.footer-sub { font-size: 0.8rem; }
+.footer-contact { text-align: right; line-height: 1.6; }
+@media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } .footer-contact { text-align: left; } }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.album-grid figure { margin: 0; }
+.album-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+.album-grid figcaption { font-size: 0.85rem; margin-top: 6px; }
+.album-grid figcaption time { display: block; color: var(--muted); font-size: 0.78rem; }
+.note { background: var(--tint); border-left: 3px solid var(--mid); padding: 12px 16px; font-size: 0.9rem; margin: -16px 0 32px; color: var(--ink); }
