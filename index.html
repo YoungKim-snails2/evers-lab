@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>WONDER Lab</title>
+<title>EVERS Lab</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="config/theme.js"></script>
 <script src="data/site.js"></script>
 <script src="data/projects.js"></script>
+<script src="data/news.js"></script>
 <script src="assets/site.js"></script>
 </head>
 <body>
 <header class="site-header" id="site-header"></header>
 <main class="home">
 <section class="hero">
-  <img src="assets/img/hero.svg" alt="WONDER Lab">
+  <img src="assets/img/hero.svg" alt="EVERS Lab">
   <div class="hero-title"><div class="wrap" id="hero-title"></div></div>
 </section>
 <div class="wrap">
@@ -26,6 +27,11 @@
     <div class="section-title"><h2><span class="ko">진행 중인 프로젝트</span><span class="en">Ongoing Projects</span></h2></div>
     <div class="cards" id="projects"></div>
   </section>
+  <section class="section">
+    <div class="section-title"><h2><span class="ko">최근 소식</span><span class="en">Latest News</span></h2><a class="more" href="news.html"><span class="ko">더 보기</span><span class="en">More</span> ›</a></div>
+    <div id="latest-news"></div>
+  </section>
+  <section class="section" id="partners"></section>
 </div>
 </main>
 <footer class="site-footer" id="site-footer"></footer>

@@ -1,6 +1,6 @@
-# WONDER Lab 홈페이지
+# EVERS Lab 홈페이지
 
-공정지식 데이터 공학 연구실 (Workflow-Oriented kNowledge and Data Engineering Research) 공개 사이트.
+제조 지능화 시스템 공학 연구실 (Engineering Virtual-Physical, Ever-learning Reasoning Systems) 공개 사이트.
 GitHub Pages 용 정적 사이트. 서버·데이터베이스·빌드 도구 없음.
 
 ## 폴더 구조
@@ -18,7 +18,8 @@ data/               콘텐츠 파일 (한국어·영어 쌍)
   research.js       연구 분야
   publications.js   논문·특허·학회
   members.js        구성원
-  news.js           소식
+  news.js           소식 + 앨범(ALBUM)
+  research.js       연구 분야 + 장비(FACILITIES)
 assets/style.css    스타일
 assets/site.js      공통 스크립트 (테마 계산, 언어 전환, 렌더링)
 assets/img/         이미지 (현재 자리표시용 SVG)
@@ -27,9 +28,9 @@ papers/             논문 PDF 업로드 위치
 
 ## GitHub Pages 배포
 
-1. GitHub 저장소 생성 (예: `wonder-lab`), 이 폴더 내용 전체 업로드
+1. GitHub 저장소 생성 (예: `evers-lab`), 이 폴더 내용 전체 업로드
 2. 저장소 Settings → Pages → Source: `Deploy from a branch`, Branch: `main` / `(root)` → Save
-3. 몇 분 후 `https://<계정명>.github.io/wonder-lab/` 접속
+3. 몇 분 후 `https://<계정명>.github.io/evers-lab/` 접속
 
 ## 콘텐츠 수정 방법
 
@@ -37,6 +38,10 @@ GitHub 웹에서 `data/` 안 파일 열기 → 연필 아이콘 → 편집 → C
 
 - 모든 문구: `{ ko: "한국어", en: "English" }` 형식. `en` 비워두면 한국어 표시.
 - 논문 추가: `data/publications.js` 해당 배열에 한 항목 복사·수정. 연도 최신순 자동 정렬.
+  저자명 뒤 `*`(제1저자), `#`(교신저자) 표기 가능. `if`, `jcr` 필드로 IF·JCR 표시. `underReview`, `books` 배열은 비우면 섹션이 숨겨짐.
+- 구성원: PI `links`(Scholar·ORCID), `activities`(학회), `lectures`(강의), `interns` 배열 추가. 비우면 숨겨짐.
+- 홈 하단 "최근 소식 3건"은 `news.js`에서 자동, 협력 네트워크는 `site.js`의 `partners`.
+- 푸터 주소·전화·이메일은 `site.js`의 `contact`.
 - 본인 이름 굵게: `data/site.js` 의 `myNames` 에 있는 표기와 일치하면 자동 굵게 처리.
 - 논문 PDF: `papers/` 폴더에 업로드 후 항목의 `pdf: "papers/파일명.pdf"` 지정.
 - 이미지 교체: `assets/img/` 에 파일 업로드 후 데이터 파일의 `image`/`photo` 경로 변경.
