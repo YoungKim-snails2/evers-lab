@@ -4,10 +4,10 @@ window.MEMBERS = {
   pi: {
     photo: "assets/img/members/pi.jpg",
     name:  { ko: "김영원", en: "Young Won Kim" },
-    title: { ko: "선임연구원, 한국적층제조기술혁신센터(KAMIC) · 한국생산기술연구원", en: "Senior Researcher, Korea Additive Manufacturing Technology Innovation Center (KAMIC), KITECH" },
+    title: { ko: "선임연구원, 3D프린팅제조혁신센터(KAMIC) · 한국생산기술연구원", en: "Senior Researcher, Korea Additive Manufacturing Technology Innovation Center (KAMIC), KITECH" },
     email: { user: "snails2", domain: "kitech.re.kr" },
     bio: [
-      { ko: "2023–현재  선임연구원, 한국생산기술연구원 KAMIC", en: "2023–present  Senior Researcher, KAMIC, KITECH" },
+      { ko: "2023–현재  선임연구원, 한국생산기술연구원 3D프린팅제조혁신센터(KAMIC)", en: "2023–present  Senior Researcher, KAMIC, KITECH" },
       { ko: "2026–현재  위촉전문가 (AI·DX), 시흥산업진흥원", en: "2026–present  Appointed Expert (AI & DX), Siheung Industrial Development Agency" },
       { ko: "2021–2022  박사후연구원, Purdue University 기계공학과", en: "2021–2022  Postdoctoral Researcher, School of Mechanical Engineering, Purdue University" },
       { ko: "2019–2020  박사후연구원, 한국생산기술연구원 디지털제조공정그룹", en: "2019–2020  Postdoctoral Researcher, Digital Manufacturing Process Group, KITECH" },

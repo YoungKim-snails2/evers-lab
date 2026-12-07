@@ -6,6 +6,8 @@ window.SITE = {
     acronym: "Engineering Virtual-Physical, Ever-learning Reasoning Systems"
   },
   affiliation: { ko: "한국생산기술연구원", en: "Korea Institute of Industrial Technology (KITECH)" },
+  affiliationLogo: "assets/img/kitech-logo.png",
+  affiliationUrl: "https://www.kitech.re.kr/",
   pi: { ko: "김영원", en: "Young Won Kim" },
 
   // 성과 목록에서 굵게 표시할 본인 이름 표기들
@@ -27,7 +29,7 @@ window.SITE = {
 
   // 소속 센터 (푸터·PI 소개에 링크)
   center: {
-    name: { ko: "한국적층제조기술혁신센터 (KAMIC)", en: "Korea Additive Manufacturing Technology Innovation Center (KAMIC)" },
+    name: { ko: "3D프린팅제조혁신센터 (KAMIC)", en: "Korea Additive Manufacturing Technology Innovation Center (KAMIC)" },
     url: "https://kamic.or.kr/"
   },
 
@@ -38,8 +40,8 @@ window.SITE = {
   recruit: {
     title: { ko: "석·박사 과정 및 인턴 모집", en: "Graduate Students & Interns Wanted" },
     body:  {
-      ko: "석사·박사 과정 학생연구원과 학부 인턴(현장실습)을 상시 모집합니다.\n전공과 무관하게, 아래 주제 중 하나에 관심이 있다면 환영합니다.",
-      en: "We are always looking for M.S./Ph.D. students and undergraduate interns.\nAny background is welcome if you are interested in one of the topics below."
+      ko: "석사·박사 과정 학생연구원과 학부 인턴(현장실습)을 상시 모집합니다.\n아래 주제 중 하나에 관심이 있다면 연락주세요.",
+      en: "We are always looking for M.S./Ph.D. students and undergraduate interns.\nIf any of the topics below interests you, please get in touch."
     },
     keywords: ["제조 데이터", "제조 AI", "센서·모니터링", "디지털 트윈", "제조 지능화", "자율제조"],
     keywordsEn: ["Manufacturing data", "Manufacturing AI", "Sensing & monitoring", "Digital twin", "Manufacturing intelligence", "Autonomous manufacturing"],

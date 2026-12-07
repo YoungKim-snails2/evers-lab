@@ -85,7 +85,8 @@
         '<a class="brand" href="index.html"><span class="brand-short">' + esc(S.lab.short) + '</span>' +
         '<span class="brand-full">' + bi(S.lab.full) + "</span></a>" +
         '<div class="nav-right"><nav class="site-nav" aria-label="Main"><ul>' + nav + "</ul></nav>" +
-        '<button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">' + (LANG === "ko" ? "EN" : "KO") + "</button></div>" +
+        '<button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">' + (LANG === "ko" ? "EN" : "KO") + "</button>" +
+        (S.affiliationLogo ? '<a class="aff-logo" href="' + esc(safeUrl(S.affiliationUrl || "")) + '" target="_blank" rel="noopener" title="' + esc((S.affiliation && S.affiliation.ko) || "") + '"><img src="' + esc(safeUrl(S.affiliationLogo)) + '" alt="KITECH"></a>' : "") + "</div>" +
       "</div>";
     document.getElementById("lang-toggle").addEventListener("click", toggleLang);
   }
@@ -95,7 +96,8 @@
     var c = S.contact || {};
     var em = c.email ? (typeof c.email === "string" ? c.email : c.email.user + "@" + c.email.domain) : "";
     el.innerHTML = '<div class="wrap footer-grid">' +
-      '<div><div class="footer-name">' + esc(S.lab.short) + ' · ' + bi(S.lab.full) + '</div>' +
+      '<div>' + (S.affiliationLogo ? '<a class="footer-logo" href="' + esc(safeUrl(S.affiliationUrl || "")) + '" target="_blank" rel="noopener"><img src="' + esc(safeUrl(S.affiliationLogo)) + '" alt="KITECH"></a>' : "") +
+      '<div class="footer-name">' + esc(S.lab.short) + ' · ' + bi(S.lab.full) + '</div>' +
       '<div class="footer-sub"><span class="ko">' + esc(S.lab.acronym || "") + '</span><span class="en">' + esc((S.lab.full && S.lab.full.ko) || "") + '</span></div></div>' +
       '<div class="footer-contact">' + (S.center && S.center.url ? '<div><a href="' + esc(safeUrl(S.center.url)) + '" target="_blank" rel="noopener">' + bi(S.center.name) + '</a></div>' : '') +
       (c.address ? '<div>' + bi(c.address) + '</div>' : '') +
@@ -123,7 +125,7 @@
     var intro = document.getElementById("intro");
     if (intro) { if (S.intro && (S.intro.ko || S.intro.en)) intro.innerHTML = "<p>" + bi(S.intro) + "</p>"; else intro.hidden = true; }
     var h = document.getElementById("hero-title");
-    if (h) h.innerHTML = "<h1>" + esc(S.lab.short) + "</h1><p>" + bi(S.lab.full) + "</p>";
+    if (h) h.innerHTML = "<h1>" + esc(S.lab.short) + "</h1><p>" + bi(S.lab.full) + '</p><p class="hero-aff">' + bi(S.affiliation) + (S.center && S.center.name ? " · " + bi(S.center.name) : "") + "</p>";
     // 최근 소식 3건
     var ln = document.getElementById("latest-news");
     if (ln) {
