@@ -113,7 +113,9 @@
     var rc = document.getElementById("recruit");
     if (rc && S.recruit) {
       var rcEm = S.recruit.contact ? S.recruit.contact.user + "@" + S.recruit.contact.domain : "";
+      var kw = (S.recruit.keywords || []).map(function (k, i) { return '<span><span class="ko">' + esc(k) + '</span><span class="en">' + esc((S.recruit.keywordsEn || [])[i] || k) + "</span></span>"; }).join("");
       rc.innerHTML = "<div><h2>" + bi(S.recruit.title) + "</h2><p>" + bi(S.recruit.body) + "</p>" +
+        (kw ? '<div class="recruit-kw">' + kw + "</div>" : "") +
         (rcEm ? '<p class="recruit-contact">' + bi({ ko: "문의: ", en: "Contact: " }) + '<a href="' + safeUrl("mailto:" + rcEm) + '">' + esc(rcEm) + "</a></p>" : "") + "</div>" +
         '<a class="btn" href="' + esc(safeUrl(S.recruit.url)) + '" target="_blank" rel="noopener">' + bi(S.recruit.linkLabel) + "</a>";
     }
@@ -183,23 +185,26 @@
     var el = document.getElementById(id);
     if (!el) return;
     if (!items || !items.length) { el.innerHTML = '<p class="empty">' + bi({ ko: "등록된 항목이 없습니다.", en: "No entries yet." }) + "</p>"; return; }
-    el.innerHTML = '<ul class="pub-list">' + items.slice().sort(byYearDesc).map(function (it) {
-      return '<li><span class="year">' + esc(it.year || "") + '</span><span class="entry">' + fmt(it) + "</span></li>";
-    }).join("") + "</ul>";
+    var sorted = items.slice().sort(byYearDesc), html = "", cur = null;
+    sorted.forEach(function (it) {
+      if (it.year !== cur) { if (cur !== null) html += "</ul></div>"; cur = it.year; html += '<div class="pub-year"><h3>' + esc(it.year) + '</h3><ul class="pub-list">'; }
+      html += '<li><span class="entry">' + fmt(it) + "</span></li>";
+    });
+    el.innerHTML = html + (cur !== null ? "</ul></div>" : "");
   }
   function renderPublications() {
     var P = window.PUBLICATIONS;
     if (!P || !document.getElementById("pub-international")) return;
-    var jf = function (it) { return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.journal) + "</em>, " + esc(it.year) + "." + metrics(it) + links(it); };
+    var jf = function (it) { return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.journal) + "</em>." + metrics(it) + links(it); };
     renderList("pub-international", P.international, jf);
     var ur = document.getElementById("sec-underreview");
     if (ur) { if (P.underReview && P.underReview.length) renderList("pub-underreview", P.underReview, jf); else ur.hidden = true; }
     var bk = document.getElementById("sec-books");
     if (bk) { if (P.books && P.books.length) renderList("pub-books", P.books, function (it) {
-      return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.publisher || it.journal || "") + "</em>, " + esc(it.year) + "." + links(it); }); else bk.hidden = true; }
+      return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.publisher || it.journal || "") + "</em>." + links(it); }); else bk.hidden = true; }
     renderList("pub-domestic", P.domestic, jf);
     renderList("pub-patents", P.patents, function (it) {
-      return boldMe(it.inventors) + ", " + esc(it.title) + ", " + esc(it.number) + " (" + bi(it.status) + "), " + esc(it.year) + "." + links(it);
+      return boldMe(it.inventors) + ", " + esc(it.title) + ", " + esc(it.number) + " (" + bi(it.status) + ")." + links(it);
     });
     var cs = document.getElementById("conferences");
     if (cs && !(P.conferences && P.conferences.length)) { cs.hidden = true; var cl = document.querySelector('.pub-nav a[href="#conferences"]'); if (cl) cl.hidden = true; }

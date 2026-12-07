@@ -32,13 +32,9 @@ window.PUBLICATIONS = {
     { authors: "H. B. Lee, et al., Young Won Kim", title: "3D customized and flexible tactile sensor using a piezoelectric nanofiber mat and sandwich-molded elastomer sheets", journal: "Smart Materials and Structures, 26(4), 045032", year: 2017, if: 3.0, pdf: null, url: null }
   ],
 
-  underReview: [     // (선택) 심사 중 논문. 비우면 섹션 숨김
-    { authors: "Young Won Kim, et al.", title: "Scan path-informed thermal state prediction and control for mitigating overheating in L-PBF", journal: "Under review", year: 2026, pdf: null, url: null }
-  ],
+  underReview: [],
 
-  domestic: [        // 2. 국내 저널 논문
-    { authors: "H. B. Lee, Young Won Kim, J. Park, J. Yoon, S.-H. Park#", title: "Flexible sensor on the basis of aligned piezoelectric nanofibers for measurement of small deformations and its application to pulse monitoring", journal: "Journal of the Korean Society for Precision Engineering, 37(2), 1–7", year: 2020, pdf: null, url: null }
-  ],
+  domestic: [],
 
   patents: [         // 3. 특허 (국내). 등록 2건, 출원·심사 중 8건. 등록년도/출원년도 기준 정렬
     { inventors: "연시모, 김영원 외", title: "분말 베드 용융식 금속 3차원 프린팅 구조체의 실시간 검사 방법 및 이를 이용한 분말 베드 용융식 금속 3차원 프린팅 시스템", number: "등록 10-3041028 (출원 10-2023-0164289)", status: { ko: "등록", en: "Registered" }, year: 2026, url: null },

@@ -23,12 +23,14 @@ window.SITE = {
   recruit: {
     title: { ko: "석·박사 과정 및 인턴 모집", en: "Graduate Students & Interns Wanted" },
     body:  {
-      ko: "석사·박사 과정 학생연구원과 학부 인턴(현장실습)을 상시 모집합니다. 제조 데이터, AI, 센서·모니터링 중 하나라도 관심이 있다면 전공과 무관하게 환영합니다. 학연협동과정 및 장학 지원이 가능합니다.",
-      en: "We are always looking for M.S./Ph.D. students and undergraduate interns. If you are interested in manufacturing data, AI, or sensing and monitoring, we welcome applicants from any background. University-institute joint programs and scholarships are available."
+      ko: "석사·박사 과정 학생연구원과 학부 인턴(현장실습)을 상시 모집합니다. 전공과 무관하게, 아래 주제 중 하나에 관심이 있다면 환영합니다.",
+      en: "We are always looking for M.S./Ph.D. students and undergraduate interns. Any background is welcome if you are interested in one of the topics below."
     },
+    keywords: ["제조 데이터", "제조 AI", "센서·모니터링", "디지털 트윈", "제조 지능화", "자율제조"],
+    keywordsEn: ["Manufacturing data", "Manufacturing AI", "Sensing & monitoring", "Digital twin", "Manufacturing intelligence", "Autonomous manufacturing"],
     contact: { user: "snails2", domain: "kitech.re.kr" },
     linkLabel: { ko: "모집 공고 보기", en: "View openings" },
-    url: "https://www.kitech.re.kr/"   // TODO: 실제 모집 공고 주소로 교체
+    url: "https://www.kitech.re.kr/communication/recruit"
   },
 
   // 협력 기관 (홈 하단 한 줄). 로고 없이 텍스트로만 표시

@@ -2,7 +2,7 @@
 window.MEMBERS = {
 
   pi: {
-    photo: "assets/img/person.svg",
+    photo: "assets/img/members/pi.jpg",
     name:  { ko: "김영원", en: "Young Won Kim" },
     title: { ko: "선임연구원, 한국적층제조기술혁신센터(KAMIC) · 한국생산기술연구원", en: "Senior Researcher, Korea Additive Manufacturing Technology Innovation Center (KAMIC), KITECH" },
     email: { user: "snails2", domain: "kitech.re.kr" },
@@ -11,7 +11,6 @@ window.MEMBERS = {
       { ko: "2026–현재  위촉전문가 (AI·DX), 시흥산업진흥원", en: "2026–present  Appointed Expert (AI & DX), Siheung Industrial Development Agency" },
       { ko: "2021–2022  박사후연구원, Purdue University 기계공학과 (미국)", en: "2021–2022  Postdoctoral Researcher, School of Mechanical Engineering, Purdue University, USA" },
       { ko: "2019–2020  박사후연구원, 한국생산기술연구원 디지털제조공정그룹", en: "2019–2020  Postdoctoral Researcher, Digital Manufacturing Process Group, KITECH" },
-      { ko: "2015–2019  학생연구원, 한국생산기술연구원", en: "2015–2019  Student Researcher, KITECH" },
       { ko: "2019  공학박사, 한양대학교 기계설계공학과 (지도교수: 윤종헌)", en: "2019  Ph.D., Department of Mechanical Design Engineering, Hanyang University (Advisor: Prof. Jonghun Yoon)" },
       { ko: "2015  공학사, 한양대학교 기계공학과", en: "2015  B.S., Department of Mechanical Engineering, Hanyang University" }
     ],

@@ -95,8 +95,11 @@ main.home { padding-top: 0; }
   padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
 }
 .section-projects { margin-top: 40px; }
-.recruit h2 { color: var(--main); font-size: 1.1rem; margin-bottom: 4px; }
-.recruit p { color: var(--ink); font-size: 0.95rem; max-width: 64ch; }
+.recruit h2 { color: var(--main); font-size: 1.1rem; margin-bottom: 6px; }
+.recruit > div { flex: 1 1 520px; }
+.recruit-kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.recruit-kw span { font-size: 0.8rem; background: var(--tint); color: var(--main); padding: 3px 10px; border-radius: 999px; }
+.recruit p { color: var(--ink); font-size: 0.95rem; max-width: 62ch; line-height: 1.6; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
 .card { border: 1px solid var(--line); background: var(--white); display: flex; flex-direction: column; }
@@ -125,7 +128,9 @@ main.home { padding-top: 0; }
 .pub-nav a { font-size: 0.88rem; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
 .pub-nav a:hover { border-color: var(--main); color: var(--main); text-decoration: none; }
 .pub-list { list-style: none; margin: 0; padding: 0; }
-.pub-list li { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.pub-list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.pub-year { margin-bottom: 28px; }
+.pub-year h3 { font-size: 1rem; color: var(--main); font-variant-numeric: tabular-nums; margin-bottom: 4px; padding-bottom: 6px; border-bottom: 2px solid var(--main); display: inline-block; }
 .pub-list .year { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; }
 .pub-list .entry b { color: var(--ink); }
 .pub-list .entry em { font-style: italic; }
@@ -133,7 +138,7 @@ main.home { padding-top: 0; }
 .pub-links a { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--mid); color: var(--main); padding: 0 6px; border-radius: 3px; line-height: 1.6; vertical-align: middle; }
 .pub-links a:hover { background: var(--main); color: var(--white); text-decoration: none; }
 .empty { color: var(--muted); font-size: 0.92rem; padding: 12px 0; }
-@media (max-width: 520px) { .pub-list li { grid-template-columns: 1fr; gap: 2px; } }
+
 
 /* ── 구성원 ─────────────────────────────── */
 .pi-block { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
