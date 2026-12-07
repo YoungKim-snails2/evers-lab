@@ -30,7 +30,8 @@ window.SITE = {
   // 소속 센터 (푸터·PI 소개에 링크)
   center: {
     name: { ko: "3D프린팅제조혁신센터 (KAMIC)", en: "Korea Additive Manufacturing Technology Innovation Center (KAMIC)" },
-    url: "https://kamic.or.kr/"
+    url: "https://kamic.or.kr/",
+    logo: "assets/img/kamic-logo.png"
   },
 
   // 외부 프로필 (성과 페이지 상단 배지)
