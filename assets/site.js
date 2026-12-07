@@ -96,8 +96,9 @@
     var em = c.email ? (typeof c.email === "string" ? c.email : c.email.user + "@" + c.email.domain) : "";
     el.innerHTML = '<div class="wrap footer-grid">' +
       '<div><div class="footer-name">' + esc(S.lab.short) + ' · ' + bi(S.lab.full) + '</div>' +
-      '<div class="footer-sub">' + esc(S.lab.acronym || "") + '</div></div>' +
-      '<div class="footer-contact">' + (c.address ? '<div>' + bi(c.address) + '</div>' : '') +
+      '<div class="footer-sub"><span class="ko">' + esc(S.lab.acronym || "") + '</span><span class="en">' + esc((S.lab.full && S.lab.full.ko) || "") + '</span></div></div>' +
+      '<div class="footer-contact">' + (S.center && S.center.url ? '<div><a href="' + esc(safeUrl(S.center.url)) + '" target="_blank" rel="noopener">' + bi(S.center.name) + '</a></div>' : '') +
+      (c.address ? '<div>' + bi(c.address) + '</div>' : '') +
       (c.phone ? '<div>Tel. ' + esc(c.phone) + '</div>' : '') +
       (em ? '<div><a href="' + safeUrl("mailto:" + em) + '">' + esc(em) + '</a></div>' : '') +
       '<div>' + bi(S.footer) + '</div></div></div>';
@@ -119,6 +120,8 @@
         (rcEm ? '<p class="recruit-contact">' + bi({ ko: "문의: ", en: "Contact: " }) + '<a href="' + safeUrl("mailto:" + rcEm) + '">' + esc(rcEm) + "</a></p>" : "") + "</div>" +
         '<a class="btn" href="' + esc(safeUrl(S.recruit.url)) + '" target="_blank" rel="noopener">' + bi(S.recruit.linkLabel) + "</a>";
     }
+    var intro = document.getElementById("intro");
+    if (intro) { if (S.intro && (S.intro.ko || S.intro.en)) intro.innerHTML = "<p>" + bi(S.intro) + "</p>"; else intro.hidden = true; }
     var h = document.getElementById("hero-title");
     if (h) h.innerHTML = "<h1>" + esc(S.lab.short) + "</h1><p>" + bi(S.lab.full) + "</p>";
     // 최근 소식 3건
@@ -195,6 +198,8 @@
   function renderPublications() {
     var P = window.PUBLICATIONS;
     if (!P || !document.getElementById("pub-international")) return;
+    var sb = document.getElementById("scholar-badge");
+    if (sb) { if (S.scholar) sb.innerHTML = '<a class="scholar" href="' + esc(safeUrl(S.scholar)) + '" target="_blank" rel="noopener">Google Scholar ↗</a>'; else sb.hidden = true; }
     var jf = function (it) { return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.journal) + "</em>." + metrics(it) + links(it); };
     renderList("pub-international", P.international, jf);
     var ur = document.getElementById("sec-underreview");
@@ -221,7 +226,7 @@
     var pi = M.pi;
     piEl.innerHTML =
       '<img src="' + esc(safeUrl(pi.photo)) + '" alt="">' +
-      "<div><h3>" + bi(pi.name) + '</h3><p class="pi-title">' + bi(pi.title) + "</p>" +
+      "<div><h3>" + bi(pi.name) + '</h3><p class="pi-title">' + bi(pi.title) + (S.center && S.center.url ? ' · <a href="' + esc(safeUrl(S.center.url)) + '" target="_blank" rel="noopener">' + bi({ ko: "센터 홈페이지", en: "Center website" }) + " ↗</a>" : "") + "</p>" +
       "<h4>" + bi({ ko: "약력", en: "Biography" }) + "</h4><ul>" + (pi.bio || []).map(function (b) { return "<li>" + bi(b) + "</li>"; }).join("") + "</ul>" +
       "<h4>" + bi({ ko: "연구 관심사", en: "Research Interests" }) + "</h4><ul>" + (pi.interests || []).map(function (b) { return "<li>" + bi(b) + "</li>"; }).join("") + "</ul>" +
       (pi.awards && pi.awards.length ? "<h4>" + bi({ ko: "수상", en: "Awards" }) + "</h4><ul>" + pi.awards.map(function (b) { return "<li>" + bi(b) + "</li>"; }).join("") + "</ul>" : "") +

@@ -42,11 +42,13 @@ p { margin: 0; }
 
 /* ── 헤더 ─────────────────────────────── */
 .site-header { border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 10; }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; flex-wrap: wrap; padding-block: 8px; }
-.brand { display: flex; align-items: baseline; gap: 10px; color: var(--main); text-decoration: none; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; flex-wrap: nowrap; padding-block: 8px; }
+.brand { display: flex; align-items: baseline; gap: 10px; color: var(--main); text-decoration: none; min-width: 0; flex: 1 1 auto; }
 .brand:hover { text-decoration: none; color: var(--hover); }
-.brand .brand-short { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.02em; }
-.brand .brand-full { font-size: 0.8rem; color: var(--muted); }
+.brand .brand-short { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; flex: 0 0 auto; }
+@media (max-width: 1300px) { [data-lang="en"] .brand .brand-full { display: none; } }
+.brand .brand-full { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nav-right { flex: 0 0 auto; }
 .nav-right { display: flex; align-items: center; gap: 18px; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
 .site-nav a { display: block; padding: 6px 12px; color: var(--ink); font-weight: 500; border-radius: 4px; }
@@ -59,6 +61,7 @@ p { margin: 0; }
 }
 .lang-toggle:hover { background: var(--main); color: var(--white); }
 @media (max-width: 720px) {
+  .site-header .wrap { flex-wrap: wrap; }
   .brand .brand-full { display: none; }
   .site-nav a { padding: 6px 8px; font-size: 0.95rem; }
 }
@@ -99,7 +102,7 @@ main.home { padding-top: 0; }
 .recruit > div { flex: 1 1 520px; }
 .recruit-kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
 .recruit-kw span { font-size: 0.8rem; background: var(--tint); color: var(--main); padding: 3px 10px; border-radius: 999px; }
-.recruit p { color: var(--ink); font-size: 0.95rem; max-width: 62ch; line-height: 1.6; }
+.recruit p { color: var(--ink); font-size: 0.95rem; max-width: 62ch; line-height: 1.6; white-space: pre-line; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
 .card { border: 1px solid var(--line); background: var(--white); display: flex; flex-direction: column; }
@@ -142,7 +145,7 @@ main.home { padding-top: 0; }
 
 /* ── 구성원 ─────────────────────────────── */
 .pi-block { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
-.pi-block img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); }
+.pi-block img { width: 100%; height: auto; border: 1px solid var(--line); }
 .pi-block h3 { font-size: 1.4rem; color: var(--main); }
 .pi-block .pi-title { color: var(--muted); margin-bottom: 14px; }
 .pi-block h4 { margin: 18px 0 6px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -211,4 +214,8 @@ sup.mk { color: var(--main); font-weight: 700; font-size: 0.75em; }
 .album-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
 .album-grid figcaption { font-size: 0.85rem; margin-top: 6px; }
 .album-grid figcaption time { display: block; color: var(--muted); font-size: 0.78rem; }
-.note { background: var(--tint); border-left: 3px solid var(--mid); padding: 12px 16px; font-size: 0.9rem; margin: -16px 0 32px; color: var(--ink); }
+.note { background: var(--tint); border-left: 3px solid var(--mid); padding: 12px 16px; font-size: 0.9rem; margin: 0 0 22px; color: var(--ink); }
+.intro { margin-top: 36px; }
+.intro p { max-width: 72ch; font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
+.scholar { font-size: 0.88rem; padding: 5px 12px; border-radius: 999px; background: var(--main); color: var(--white) !important; }
+.scholar:hover { background: var(--hover); text-decoration: none; }
