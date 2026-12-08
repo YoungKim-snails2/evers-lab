@@ -60,6 +60,6 @@ window.MEMBERS = {
     { name: { ko: "정*영", en: "D. Jeoung" }, degree: { ko: "석사 (한양대 ERICA, 2023–2024) · 공동지도 한양대 ERICA", en: "M.S., co-advised with Hanyang Univ. ERICA (2023–2024)" }, now: { ko: "LG전자", en: "LG Electronics" } },
     { name: { ko: "소*섭", en: "M. So" }, degree: { ko: "인턴 (2026)", en: "Intern (2026)" }, now: { ko: "램리서치", en: "Lam Research" } },
     { name: { ko: "김*현", en: "S. Kim" }, degree: { ko: "인턴 (2025)", en: "Intern (2025)" }, now: { ko: "HD현대중공업", en: "HD Hyundai Heavy Industries" } },
-    { name: { ko: "서*현", en: "J. Seo" }, degree: { ko: "인턴 (2025)", en: "Intern (2025)" }, now: { ko: "", en: "" } }
+    { name: { ko: "서*현", en: "J. Seo" }, degree: { ko: "인턴 (2025)", en: "Intern (2025)" }, now: { ko: "코미코", en: "KoMiCo" } }
   ]
 };
