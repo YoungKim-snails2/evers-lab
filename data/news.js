@@ -2,6 +2,13 @@
    image 가 없으면 null 로 두면 됩니다. */
 window.NEWS = [
   {
+    date: "2026-11-24",
+    image: null,
+    title: { ko: "Smart Materials and Structures · IJAMT 논문 2편 게재 (제1저자)", en: "Two first-author papers in Smart Materials and Structures and IJAMT" },
+    body:  { ko: "발뒤꿈치 형상 맞춤형 3D 프린팅 압전-마찰전기 하이브리드 센서 기반 보행 동작 판별 연구, FDM 격자를 이용한 전기방사 나노섬유 멤브레인 구조 패키징 연구가 게재되었습니다.",
+             en: "Papers on a 3D-printed heel-conformal piezo–triboelectric hybrid sensor for locomotion discrimination and on FDM-printed lattice packaging of electrospun nanofiber membranes." }
+  },
+  {
     date: "2026-09-21",
     image: "assets/img/news.jpg",
     title: { ko: "EVERS Lab 홈페이지 개설", en: "EVERS Lab website launched" },
