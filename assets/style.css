@@ -114,6 +114,7 @@ main.home { padding-top: 0; }
 /* ── 연구 ─────────────────────────────── */
 .research-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--line); }
 .research-item:last-child { border-bottom: 0; }
+.research-item:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .research-item:nth-child(even) .research-img { order: 2; }
 .research-img img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border: 1px solid var(--line); }
 .research-text h2 { color: var(--main); margin-bottom: 12px; }
@@ -122,9 +123,27 @@ main.home { padding-top: 0; }
 .keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .keywords span { font-size: 0.78rem; background: var(--tint); color: var(--main); padding: 3px 10px; border-radius: 999px; }
 @media (max-width: 720px) {
-  .research-item { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
+  .research-item, .research-item:nth-child(even) { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
   .research-item:nth-child(even) .research-img { order: 0; }
 }
+
+/* 연구 분야 영상 (홈 카드 + 연구 페이지 공용) */
+.section-research { margin-top: 40px; }
+.research-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.research-card { border: 1px solid var(--line); background: var(--white); display: flex; flex-direction: column; }
+.research-media { position: relative; background: #0b0f17; }
+.research-media video, .research-media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.research-card .research-media { border-bottom: 1px solid var(--line); }
+.research-img.research-media video { border: 1px solid var(--line); }
+.ai-label {
+  position: absolute; top: 8px; right: 8px; font-size: 0.68rem; line-height: 1; letter-spacing: 0.02em;
+  color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.45); padding: 4px 7px; border-radius: 3px; pointer-events: none;
+}
+.research-card-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.research-card-body .idx { font-size: 0.75rem; color: var(--mid); font-weight: 700; letter-spacing: 0.1em; }
+.research-card-body h3 { color: var(--main); }
+.research-card-body p { font-size: 0.92rem; color: var(--muted); }
+@media (max-width: 900px) { .research-cards { grid-template-columns: 1fr; } }
 
 /* ── 성과 ─────────────────────────────── */
 .pub-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }

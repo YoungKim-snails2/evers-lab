@@ -144,13 +144,36 @@
     }
   }
 
+  /* ── 연구 분야 영상 ─────────────────────── */
+  // 무음 자동 반복 영상. 움직임 줄이기 설정 사용자는 자동재생 대신 재생 버튼 표시
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function researchMedia(r) {
+    if (r.video) {
+      return '<video src="' + esc(safeUrl(r.video)) + '"' + (r.poster ? ' poster="' + esc(safeUrl(r.poster)) + '"' : "") +
+        (REDUCED ? " controls" : " autoplay") + ' muted loop playsinline preload="metadata" aria-label="' + esc(t(r.title)) + '"></video>' +
+        '<span class="ai-label">' + bi({ ko: "AI 생성 영상", en: "AI-generated video" }) + "</span>";
+    }
+    return r.image ? '<img src="' + esc(safeUrl(r.image)) + '" alt="">' : "";
+  }
+  function renderHomeResearch() {
+    var el = document.getElementById("home-research");
+    if (!el) return;
+    var R = window.RESEARCH || [];
+    if (!R.length) { el.hidden = true; return; }
+    el.innerHTML = '<div class="section-title"><h2>' + bi({ ko: "연구 분야", en: "Research Areas" }) + '</h2><a class="more" href="research.html">' + bi({ ko: "자세히 보기", en: "Details" }) + " ›</a></div>" +
+      '<div class="research-cards">' + R.map(function (r, i) {
+        return '<article class="research-card"><div class="research-media">' + researchMedia(r) + "</div>" +
+          '<div class="research-card-body"><div class="idx">0' + (i + 1) + "</div><h3>" + bi(r.title) + "</h3><p>" + bi(r.summary || r.desc) + "</p></div></article>";
+      }).join("") + "</div>";
+  }
+
   /* ── 페이지: 연구 ───────────────────────── */
   function renderResearch() {
     var el = document.getElementById("research");
     if (!el) return;
     el.innerHTML = (window.RESEARCH || []).map(function (r, i) {
       var kw = (r.keywords || []).map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("");
-      return '<section class="research-item"><div class="research-img"><img src="' + esc(safeUrl(r.image)) + '" alt=""></div>' +
+      return '<section class="research-item"><div class="research-img research-media">' + researchMedia(r) + "</div>" +
         '<div class="research-text"><div class="idx">0' + (i + 1) + "</div><h2>" + bi(r.title) + "</h2><p>" + bi(r.desc) + "</p>" +
         (kw ? '<div class="keywords">' + kw + "</div>" : "") + "</div></section>";
     }).join("");
@@ -300,7 +323,7 @@
   loadLang();
   document.addEventListener("DOMContentLoaded", function () {
     renderHeader(); renderFooter();
-    renderHome(); renderResearch(); renderFacilities(); renderPublications(); renderMembers(); renderNews(); renderAlbum();
+    renderHome(); renderHomeResearch(); renderResearch(); renderFacilities(); renderPublications(); renderMembers(); renderNews(); renderAlbum();
     document.title = pageTitle();
   });
 })();

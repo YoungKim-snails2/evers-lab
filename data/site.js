@@ -23,8 +23,8 @@ window.SITE = {
 
   // 홈 소개 문단 (히어로 아래). 비우면 표시 안 됨
   intro: {
-    ko: "EVERS Lab은 제조 현장의 데이터와 사람의 경험을 지능화된 시스템으로 바꾸는 연구실입니다. 적층제조 공정을 실시간으로 모니터링해 결함을 검출하고 결과를 예측하며, 작업자의 암묵지를 형식화된 지식으로 축적하고, 물리 기반 AI와 디지털 트윈으로 자율제조에 다가갑니다.",
-    en: "EVERS Lab turns shop-floor data and human expertise into intelligent manufacturing systems. We monitor additive processes in real time to detect defects and predict outcomes, formalize operators' tacit knowledge into reusable data, and move toward autonomous manufacturing with physics-informed AI and digital twins."
+    ko: "EVERS Lab은 제조 현장의 데이터와 사람의 경험을 지능화된 시스템으로 바꾸는 연구실입니다. 공정과 사람의 신호를 함께 센싱해 결함을 실시간 검출하고, 흩어진 제조 지식과 숙련자의 암묵지를 형식화해 AI 추론으로 활용하며, 디지털 트윈과 Physical AI로 가상과 물리를 잇는 자율 제조에 다가갑니다.",
+    en: "EVERS Lab turns shop-floor data and human expertise into intelligent manufacturing systems. We sense process and human signals together to detect defects in real time, formalize scattered manufacturing knowledge and operators' tacit expertise for AI reasoning, and move toward virtual-physical autonomous manufacturing with digital twins and Physical AI."
   },
 
   // 소속 센터 (푸터·PI 소개에 링크)
@@ -41,11 +41,11 @@ window.SITE = {
   recruit: {
     title: { ko: "석·박사 과정 및 인턴 모집", en: "Graduate Students & Interns Wanted" },
     body:  {
-      ko: "석사·박사 과정 학생연구원과 학부 인턴(현장실습)을 상시 모집합니다.\n아래 주제 중 하나에 관심이 있다면 연락주세요.",
-      en: "We are always looking for M.S./Ph.D. students and undergraduate interns.\nIf any of the topics below interests you, please get in touch."
+      ko: "석사·박사 과정 학생연구원과 학부 인턴(현장실습)을 상시 모집합니다.\n아래 주제에 관심이 있다면 언제든 연락주세요.",
+      en: "We are always looking for M.S./Ph.D. students and undergraduate interns.\nIf any of the topics below interests you, feel free to get in touch anytime."
     },
-    keywords: ["제조 데이터", "제조 AI", "센서·모니터링", "디지털 트윈", "제조 지능화", "자율제조"],
-    keywordsEn: ["Manufacturing data", "Manufacturing AI", "Sensing & monitoring", "Digital twin", "Manufacturing intelligence", "Autonomous manufacturing"],
+    keywords: ["적층제조", "제조 데이터", "제조 AI", "센서·모니터링", "디지털 트윈", "제조 지능화", "자율제조"],
+    keywordsEn: ["Additive manufacturing", "Manufacturing data", "Manufacturing AI", "Sensing & monitoring", "Digital twin", "Manufacturing intelligence", "Autonomous manufacturing"],
     contact: { user: "snails2", domain: "kitech.re.kr" },
     linkLabel: { ko: "모집 공고 보기", en: "View openings" },
     url: "https://www.kitech.re.kr/communication/recruit"
