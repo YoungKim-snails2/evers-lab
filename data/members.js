@@ -55,11 +55,11 @@ window.MEMBERS = {
     { photo: "assets/img/members/lee-yunju.jpg", name: { ko: "이윤주", en: "Yunju Lee" }, school: { ko: "", en: "" }, degree: { ko: "인턴 (2026~)", en: "Intern (2026–)" }, topic: { ko: "바인더젯 모니터링 기반 AI 지능화 기술 개발", en: "AI-based monitoring for binder jetting" } }
   ],
 
-  alumni: [     // 졸업·수료생. 이름 가운데 글자 마스킹
-    { name: { ko: "노*일", en: "J. Roh" }, degree: { ko: "석사 (한양대 ERICA, 2025–2026) · 공동지도 한양대 ERICA", en: "M.S., co-advised with Hanyang Univ. ERICA (2025–2026)" }, now: { ko: "두산에너빌리티", en: "Doosan Enerbility" } },
-    { name: { ko: "정*영", en: "D. Jeoung" }, degree: { ko: "석사 (한양대 ERICA, 2023–2024) · 공동지도 한양대 ERICA", en: "M.S., co-advised with Hanyang Univ. ERICA (2023–2024)" }, now: { ko: "LG전자", en: "LG Electronics" } },
-    { name: { ko: "소*섭", en: "M. So" }, degree: { ko: "인턴 (2026)", en: "Intern (2026)" }, now: { ko: "램리서치", en: "Lam Research" } },
+  alumni: [     // 졸업·수료생. 이름 가운데 글자 마스킹. 시작 연도가 빠른 순서로 위에서부터 배치
+    { name: { ko: "정*영", en: "D. Jeoung" }, degree: { ko: "석사 (2023–2024)", en: "M.S. (2023–2024)" }, coadvisor: { ko: "공동지도 한양대 ERICA", en: "co-advised with Hanyang Univ. ERICA" }, now: { ko: "LG전자", en: "LG Electronics" } },
+    { name: { ko: "노*일", en: "J. Roh" }, degree: { ko: "석사 (2025–2026)", en: "M.S. (2025–2026)" }, coadvisor: { ko: "공동지도 한양대 ERICA", en: "co-advised with Hanyang Univ. ERICA" }, now: { ko: "두산에너빌리티", en: "Doosan Enerbility" } },
     { name: { ko: "김*현", en: "S. Kim" }, degree: { ko: "인턴 (2025)", en: "Intern (2025)" }, now: { ko: "HD현대중공업", en: "HD Hyundai Heavy Industries" } },
-    { name: { ko: "서*현", en: "J. Seo" }, degree: { ko: "인턴 (2025)", en: "Intern (2025)" }, now: { ko: "코미코", en: "KoMiCo" } }
+    { name: { ko: "서*현", en: "J. Seo" }, degree: { ko: "인턴 (2025)", en: "Intern (2025)" }, now: { ko: "코미코", en: "KoMiCo" } },
+    { name: { ko: "소*섭", en: "M. So" }, degree: { ko: "인턴 (2026)", en: "Intern (2026)" }, now: { ko: "램리서치", en: "Lam Research" } }
   ]
 };
