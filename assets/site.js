@@ -28,8 +28,6 @@
     root.setProperty("--mid", dark ? mix(accent, bg, 0.5) : mix(main, "#FFFFFF", T.midMix == null ? 0.55 : T.midMix));
     root.setProperty("--tint", dark ? mix(bg, accent, 0.12) : mix(main, "#FFFFFF", T.tintMix == null ? 0.92 : T.tintMix));
     root.setProperty("--hover", dark ? mix(accent, "#FFFFFF", 0.35) : mix(main, "#000000", T.hoverDarken == null ? 0.12 : T.hoverDarken));
-    var m = document.querySelector('meta[name="color-scheme"]');
-    if (m) m.setAttribute("content", dark ? "dark" : "only light");
   }
   function loadMode() {
     try { MODE = localStorage.getItem("evers-theme") === "dark" ? "dark" : "light"; } catch (e) { MODE = "light"; }

@@ -2,7 +2,7 @@
 /* 화면 모드. only light: 휴대폰 브라우저의 강제 어둡게 처리를 막음 */
 :root { color-scheme: only light; }
 :root[data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: only dark;
   --white: #10151F; --ink: #E3E8F1; --muted: #9BA6B8; --line: #2A3344;
 }
 :root {
@@ -225,12 +225,12 @@ main.home { padding-top: 0; }
 @media (max-width: 520px) { .latest-list li { grid-template-columns: 1fr; gap: 2px; } }
 #partners { margin-top: 56px; }
 .partner-group { font-size: 0.95rem; color: var(--muted); margin: 28px 0 8px; }
-.partner-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 24px; }
-.partner-grid a { display: flex; align-items: center; justify-content: center; height: 76px; color: var(--ink); font-size: 1.15rem; font-weight: 700; text-align: center; }
+.partner-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 10px; }
+.partner-grid a { display: flex; align-items: center; justify-content: center; height: 86px; color: var(--ink); font-size: 1.15rem; font-weight: 700; text-align: center; }
 .partner-grid a:hover { opacity: 0.7; text-decoration: none; }
 .partner-grid img { height: auto; }
 @media (max-width: 1000px) { .partner-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; } .partner-grid a { height: 72px; } }
+@media (max-width: 720px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; } .partner-grid a { height: 80px; } }
 .recruit-contact { margin-top: 6px; font-size: 0.9rem; color: var(--muted); }
 .plain-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .plain-table th, .plain-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
