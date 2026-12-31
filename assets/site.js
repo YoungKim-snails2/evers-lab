@@ -138,12 +138,19 @@
         return '<li><time datetime="' + esc(n.date) + '">' + esc(n.date) + '</time><a href="news.html">' + bi(n.title) + "</a></li>";
       }).join("") + "</ul>" : '<p class="empty">' + bi({ ko: "등록된 소식이 없습니다.", en: "No news yet." }) + "</p>";
     }
-    // 협력 네트워크
-    var pt = document.getElementById("partners");
-    if (pt && S.partners && S.partners.items && S.partners.items.length) {
-      pt.innerHTML = '<div class="section-title"><h2>' + bi(S.partners.title) + '</h2></div><div class="partner-row">' +
-        S.partners.items.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>";
-    }
+  }
+
+  /* ── 협력 네트워크 ─────────────────────── */
+  function renderPartners() {
+    var pt = document.getElementById("partners"), P = S.partners;
+    if (!pt || !P || !P.groups) return;
+    pt.innerHTML = '<div class="section-title"><h2>' + bi(P.title) + "</h2></div>" + P.groups.map(function (g) {
+      return '<h3 class="partner-group">' + bi(g.title) + '</h3><ul class="partner-grid">' + g.items.map(function (x) {
+        var n = typeof x.name === "string" ? x.name : x.name.ko + " (" + x.name.en + ")";
+        return '<li><a' + (x.bg ? ' class="bg-' + esc(x.bg) + '"' : "") + ' href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(n) + '">' +
+          (x.logo ? '<img src="' + esc(safeUrl(x.logo)) + '" alt="' + esc(n) + '" loading="lazy">' : "<span>" + bi(x.name) + "</span>") + "</a></li>";
+      }).join("") + "</ul>";
+    }).join("");
   }
 
   /* ── 연구 분야 영상 ─────────────────────── */
@@ -325,7 +332,7 @@
   loadLang();
   document.addEventListener("DOMContentLoaded", function () {
     renderHeader(); renderFooter();
-    renderHome(); renderHomeResearch(); renderResearch(); renderFacilities(); renderPublications(); renderMembers(); renderNews(); renderAlbum();
+    renderHome(); renderHomeResearch(); renderResearch(); renderPartners(); renderFacilities(); renderPublications(); renderMembers(); renderNews(); renderAlbum();
     document.title = pageTitle();
   });
 })();
