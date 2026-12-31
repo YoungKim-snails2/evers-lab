@@ -46,9 +46,11 @@
   // 이중언어 텍스트를 <span class="ko"> / <span class="en"> 쌍으로 출력 (CSS 가 표시 언어를 고름)
   function bi(obj) {
     if (obj == null) return "";
-    if (typeof obj === "string") return esc(obj);
-    return '<span class="ko">' + esc(obj.ko || "") + '</span><span class="en">' + esc(obj.en || obj.ko || "") + "</span>";
+    if (typeof obj === "string") return dots(esc(obj));
+    return '<span class="ko">' + dots(esc(obj.ko || "")) + '</span><span class="en">' + dots(esc(obj.en || obj.ko || "")) + "</span>";
   }
+  // 가운뎃점(·)이 줄 첫머리로 떨어지지 않게 앞 글자에 붙임
+  function dots(s) { return s.replace(/ · /g, "\u00a0· ").replace(/([^\s\u00a0])·/g, "$1\u2060·").replace(/L-PBF/g, "L-\u2060PBF"); }
   function t(obj) { if (obj == null) return ""; if (typeof obj === "string") return obj; return LANG === "en" ? (obj.en || obj.ko || "") : (obj.ko || ""); }
   // 링크 주소는 http(s), mailto 또는 사이트 내부 상대경로만 허용 (javascript: 등 차단)
   function safeUrl(u) {
@@ -236,7 +238,7 @@
       return boldMe(it.authors) + ", " + esc(it.title) + ", <em>" + esc(it.publisher || it.journal || "") + "</em>." + links(it); }); else bk.hidden = true; }
     renderList("pub-domestic", P.domestic, jf);
     renderList("pub-patents", P.patents, function (it) {
-      return boldMe(it.inventors) + ", " + esc(it.title) + ", " + esc(it.number) + " (" + bi(it.status) + ")." + links(it);
+      return boldMe(it.inventors) + ", " + esc(it.title) + ", " + esc(it.number).replace(/\d{2}-[\d-]+/g, '<span class="nb">$&</span>') + ' <span class="nb">(' + bi(it.status) + ")</span>." + links(it);
     });
     var cs = document.getElementById("conferences");
     if (cs && !(P.conferences && P.conferences.length)) { cs.hidden = true; var cl = document.querySelector('.pub-nav a[href="#conferences"]'); if (cl) cl.hidden = true; }
@@ -274,9 +276,9 @@
       var meta = [];
       if (s.school && (s.school.ko || s.school.en)) meta.push(bi(s.school));
       if (s.degree) meta.push(bi(s.degree));
-      return '<article class="person"><img src="' + esc(safeUrl(s.photo)) + '" alt=""><h3>' + bi(s.name) + '</h3><p class="meta">' + meta.join(" · ") + "</p>" +
+      return '<article class="person"><img src="' + esc(safeUrl(s.photo)) + '" alt=""><div class="person-body"><h3>' + bi(s.name) + '</h3><p class="meta">' + meta.map(function (m, i) { return '<span class="unit">' + m + (i < meta.length - 1 ? "\u00a0·" : "") + "</span>"; }).join(" ") + "</p>" +
         (s.coadvisor ? '<p class="meta">' + bi(s.coadvisor) + "</p>" : "") +
-        (s.topic && (s.topic.ko || s.topic.en) ? '<p class="topic">' + bi(s.topic) + "</p>" : "") + "</article>";
+        (s.topic && (s.topic.ko || s.topic.en) ? '<p class="topic">' + bi(s.topic) + "</p>" : "") + "</div></article>";
     }
     var st = document.getElementById("students");
     if (st) {
@@ -291,7 +293,7 @@
     if (al) {
       al.innerHTML = (M.alumni && M.alumni.length) ?
         '<div class="table-scroll"><table class="alumni-table"><thead><tr><th>' + bi({ ko: "이름", en: "Name" }) + "</th><th>" + bi({ ko: "재학 시 과정", en: "Degree" }) + "</th><th>" + bi({ ko: "현재 소속", en: "Current affiliation" }) + "</th></tr></thead><tbody>" +
-        M.alumni.map(function (a) { return "<tr><td>" + bi(a.name) + "</td><td>" + bi(a.degree) + "</td><td>" + bi(a.now) + "</td></tr>"; }).join("") +
+        M.alumni.map(function (a) { return "<tr><td>" + bi(a.name) + "</td><td>" + bi(a.degree) + (a.coadvisor ? ' <span class="co">' + bi(a.coadvisor) + "</span>" : "") + "</td><td>" + bi(a.now) + "</td></tr>"; }).join("") +
         "</tbody></table></div>" :
         '<p class="empty">' + bi({ ko: "졸업생 정보가 아직 없습니다.", en: "No alumni listed yet." }) + "</p>";
     }

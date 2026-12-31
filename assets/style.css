@@ -101,7 +101,7 @@ main.home { padding-top: 0; }
 .recruit h2 { color: var(--main); font-size: 1.1rem; margin-bottom: 6px; }
 .recruit > div { flex: 1 1 520px; }
 .recruit-kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
-.recruit-kw span { font-size: 0.8rem; background: var(--tint); color: var(--main); padding: 3px 10px; border-radius: 999px; }
+.recruit-kw > span { font-size: 0.8rem; background: var(--tint); color: var(--main); padding: 3px 10px; border-radius: 999px; }
 .recruit p { color: var(--ink); font-size: 0.95rem; max-width: 62ch; line-height: 1.6; white-space: pre-line; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
@@ -182,7 +182,9 @@ main.home { padding-top: 0; }
 .person .topic { font-size: 0.9rem; margin-top: 4px; }
 
 .alumni-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.alumni-table th, .alumni-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.alumni-table th, .alumni-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+.alumni-table th:first-child, .alumni-table td:first-child, .alumni-table td:nth-child(2) > span:not(.co) { white-space: nowrap; }
+.alumni-table .co { display: inline-block; }
 .alumni-table th { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .table-scroll { overflow-x: auto; }
 
@@ -246,3 +248,36 @@ sup.mk { color: var(--main); font-weight: 700; font-size: 0.75em; }
 .footer-logos { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; }
 .footer-logo img { height: 30px; width: auto; }
 .hero .hero-title .hero-aff { font-size: clamp(0.8rem, 1.3vw, 0.95rem); opacity: 0.85; margin-top: 4px; }
+.nb { white-space: nowrap; }
+.unit { display: inline-block; }
+@media (max-width: 900px) { .site-header .aff-logo { display: none; } }
+.pub-nav > span:not([hidden]) { display: contents; }
+.pub-nav a.scholar { border-color: var(--main); }
+
+/* ── 모바일 정리 ─────────────────────────── */
+@media (max-width: 720px) {
+  /* 헤더: 1행 연구실명 + 언어 버튼, 2행 메뉴 5개를 화면 폭에 맞춰 배치 */
+  .site-header .wrap { gap: 0 12px; padding-block: 10px 0; min-height: 0; }
+  .nav-right { display: contents; }
+  .lang-toggle { order: 1; }
+  .site-nav { order: 2; flex: 0 0 100%; margin-top: 6px; }
+  .site-nav ul { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  .site-nav a { padding: 8px 4px; white-space: nowrap; }
+  [data-lang="en"] .site-nav a { padding-inline: 2px; font-size: 0.88rem; }
+  main { padding-block: 28px 32px; }
+  .section { margin-bottom: 44px; }
+  .page-sub { margin-bottom: 28px; }
+}
+@media (max-width: 520px) {
+  .recruit { padding: 16px 18px; }
+  .recruit > div { flex-basis: 100%; }
+  .recruit .btn { width: 100%; text-align: center; }
+  /* 학생 카드: 사진 왼쪽, 정보 오른쪽 */
+  .people { grid-template-columns: 1fr; gap: 20px; }
+  .person { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .person img { margin-bottom: 0; }
+  .alumni-table { font-size: 0.9rem; }
+  .alumni-table th, .alumni-table td { padding: 10px 6px; }
+  .alumni-table th:first-child, .alumni-table td:first-child { padding-left: 0; }
+  .alumni-table th:last-child, .alumni-table td:last-child { padding-right: 0; }
+}
