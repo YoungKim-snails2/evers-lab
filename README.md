@@ -40,7 +40,7 @@ GitHub 웹에서 `data/` 안 파일 열기 → 연필 아이콘 → 편집 → C
 - 논문 추가: `data/publications.js` 해당 배열에 한 항목 복사·수정. 연도 최신순 자동 정렬.
   저자명 뒤 `*`(제1저자), `#`(교신저자) 표기 가능. `if`, `jcr` 필드로 IF·JCR 표시. `underReview`, `books` 배열은 비우면 섹션이 숨겨짐.
 - 구성원: PI `links`(Scholar·ORCID), `activities`(학회), `lectures`(강의), `interns` 배열 추가. 비우면 숨겨짐.
-- 홈 하단 "최근 소식 3건"은 `news.js`에서 자동, 협력 네트워크는 `site.js`의 `partners`.
+- 홈 하단 "최근 소식 3건"은 `news.js`에서 자동, 연구 페이지 하단 협력 네트워크는 `site.js`의 `partners`(로고는 `assets/img/partners/`).
 - 푸터 주소·전화·이메일은 `site.js`의 `contact`.
 - 본인 이름 굵게: `data/site.js` 의 `myNames` 에 있는 표기와 일치하면 자동 굵게 처리.
 - 논문 PDF: `papers/` 폴더에 업로드 후 항목의 `pdf: "papers/파일명.pdf"` 지정.
