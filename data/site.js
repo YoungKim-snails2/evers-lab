@@ -51,35 +51,35 @@ window.SITE = {
     url: "https://www.kitech.re.kr/communication/recruit"
   },
 
-  // 협력 네트워크 (연구 페이지 하단). 인지도 순서로 배치. logo가 비어 있으면 이름을 글자로 표시
+  // 협력 네트워크 (연구 페이지 하단). 인지도 순서로 배치. width는 로고별 표시 폭(px), logo가 비어 있으면 이름을 글자로 표시
   partners: {
     title: { ko: "협력 네트워크", en: "Collaboration Network" },
     groups: [
       { title: { ko: "국내", en: "Korea" }, items: [
-        { name: { ko: "서울대학교치과병원", en: "Seoul National University Dental Hospital" }, logo: "assets/img/partners/snudh.png", url: "https://www.snudh.org/" },
-        { name: { ko: "한양대학교", en: "Hanyang University" }, logo: "assets/img/partners/hanyang.png", url: "https://www.hanyang.ac.kr/" },
-        { name: { ko: "이화여자대학교", en: "Ewha Womans University" }, logo: "assets/img/partners/ewha.png", url: "https://www.ewha.ac.kr/" },
-        { name: { ko: "부산대학교", en: "Pusan National University" }, logo: "assets/img/partners/pusan.png", url: "https://www.pusan.ac.kr/" },
-        { name: { ko: "한양대학교 ERICA", en: "Hanyang University ERICA" }, logo: "assets/img/partners/hanyang-erica.png", url: "https://www.hanyang.ac.kr/erica" },
-        { name: { ko: "한국생산기술연구원", en: "KITECH" }, logo: "assets/img/kitech-logo.png", url: "https://www.kitech.re.kr/" },
-        { name: { ko: "한국기계연구원", en: "Korea Institute of Machinery & Materials" }, logo: "assets/img/partners/kimm.png", url: "https://www.kimm.re.kr/" },
-        { name: { ko: "한국재료연구원", en: "Korea Institute of Materials Science" }, logo: "assets/img/partners/kims.png", url: "https://www.kims.re.kr/" },
-        { name: { ko: "경상국립대학교", en: "Gyeongsang National University" }, logo: "assets/img/partners/gnu.png", url: "https://www.gnu.ac.kr/" },
-        { name: { ko: "동명대학교", en: "Tongmyong University" }, logo: "assets/img/partners/tongmyong.png", url: "https://www.tu.ac.kr/" },
-        { name: { ko: "시흥산업진흥원", en: "Siheung Industrial Promotion Agency" }, logo: "assets/img/partners/sida.png", url: "https://www.sida.kr/" },
-        { name: { ko: "링크솔루션", en: "Lincsolution" }, logo: "assets/img/partners/lincsolution.png", url: "https://lincsolution.com/" },
+        { name: { ko: "서울대학교치과병원", en: "Seoul National University Dental Hospital" }, logo: "assets/img/partners/snudh.png", width: 148, url: "https://www.snudh.org/" },
+        { name: { ko: "한양대학교", en: "Hanyang University" }, logo: "assets/img/partners/hanyang.png", width: 128, url: "https://www.hanyang.ac.kr/" },
+        { name: { ko: "이화여자대학교", en: "Ewha Womans University" }, logo: "assets/img/partners/ewha.png", width: 150, url: "https://www.ewha.ac.kr/" },
+        { name: { ko: "부산대학교", en: "Pusan National University" }, logo: "assets/img/partners/pusan.png", width: 142, url: "https://www.pusan.ac.kr/" },
+        { name: { ko: "한양대학교 ERICA", en: "Hanyang University ERICA" }, logo: "assets/img/partners/hanyang-erica.png", width: 144, url: "https://www.hanyang.ac.kr/erica" },
+        { name: { ko: "한국생산기술연구원", en: "KITECH" }, logo: "assets/img/kitech-logo.png", width: 133, url: "https://www.kitech.re.kr/" },
+        { name: { ko: "한국기계연구원", en: "Korea Institute of Machinery & Materials" }, logo: "assets/img/partners/kimm.png", width: 150, url: "https://www.kimm.re.kr/" },
+        { name: { ko: "한국재료연구원", en: "Korea Institute of Materials Science" }, logo: "assets/img/partners/kims.png", width: 150, url: "https://www.kims.re.kr/" },
+        { name: { ko: "경상국립대학교", en: "Gyeongsang National University" }, logo: "assets/img/partners/gnu.png", width: 145, url: "https://www.gnu.ac.kr/" },
+        { name: { ko: "동명대학교", en: "Tongmyong University" }, logo: "assets/img/partners/tongmyong.png", width: 128, url: "https://www.tu.ac.kr/" },
+        { name: { ko: "시흥산업진흥원", en: "Siheung Industrial Promotion Agency" }, logo: "assets/img/partners/sida.png", width: 129, url: "https://www.sida.kr/" },
+        { name: { ko: "링크솔루션", en: "Lincsolution" }, logo: "assets/img/partners/lincsolution.png", width: 150, url: "https://lincsolution.com/" },
         { name: { ko: "헵시바", en: "Hebsiba" }, logo: "", url: "https://www.hebsiba.co.kr/" },
-        { name: { ko: "벨츠3D", en: "Veltz 3D" }, logo: "assets/img/partners/veltz.png", url: "https://www.veltz3d.com/" },
-        { name: { ko: "파트너스랩", en: "Partners Lab" }, logo: "assets/img/partners/partnerslab.png", url: "https://www.partnerslab.co.kr/" },
-        { name: { ko: "메타몰프", en: "Metamorp" }, logo: "assets/img/partners/metamorp.png", url: "https://www.metamorp.cc/" }
+        { name: { ko: "벨츠3D", en: "Veltz 3D" }, logo: "assets/img/partners/veltz.png", width: 120, url: "https://www.veltz3d.com/" },
+        { name: { ko: "파트너스랩", en: "Partners Lab" }, logo: "assets/img/partners/partnerslab.png", width: 80, url: "https://www.partnerslab.co.kr/" },
+        { name: { ko: "메타몰프", en: "Metamorp" }, logo: "assets/img/partners/metamorp.png", width: 150, url: "https://www.metamorp.cc/" }
       ] },
       { title: { ko: "해외", en: "International" }, items: [
-        { name: "Harvard Medical School", logo: "assets/img/partners/hms.png", url: "https://hms.harvard.edu/" },
-        { name: "Purdue University", logo: "assets/img/partners/purdue.png", url: "https://www.purdue.edu/" },
-        { name: "Rensselaer Polytechnic Institute", logo: "assets/img/partners/rpi.png", url: "https://www.rpi.edu/", bg: "rpi" },
-        { name: "Wayne State University", logo: "assets/img/partners/wayne.png", url: "https://wayne.edu/", bg: "wayne" },
-        { name: "University of North Texas", logo: "assets/img/partners/unt.png", url: "https://www.unt.edu/" },
-        { name: "America Makes", logo: "assets/img/partners/americamakes.png", url: "https://www.americamakes.us/" }
+        { name: "Harvard Medical School", logo: "assets/img/partners/hms.png", width: 140, url: "https://hms.harvard.edu/" },
+        { name: "Purdue University", logo: "assets/img/partners/purdue.png", width: 150, url: "https://www.purdue.edu/" },
+        { name: "Rensselaer Polytechnic Institute", logo: "assets/img/partners/rpi.png?v=2", width: 77, url: "https://www.rpi.edu/" },
+        { name: "Wayne State University", logo: "assets/img/partners/wayne.png?v=2", width: 146, url: "https://wayne.edu/" },
+        { name: "University of North Texas", logo: "assets/img/partners/unt.png", width: 104, url: "https://www.unt.edu/" },
+        { name: "America Makes", logo: "assets/img/partners/americamakes.png", width: 150, url: "https://www.americamakes.us/" }
       ] }
     ]
   },
