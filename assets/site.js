@@ -16,14 +16,33 @@
     var a = hexToRgb(hex), b = hexToRgb(target);
     return rgbToHex(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
   }
+  // 화면 모드: 기본은 화이트. 방문자가 고른 값은 해당 브라우저에 저장
+  var MODE = "light";
   function applyTheme() {
     var T = window.THEME || {};
     var main = T.custom || (T.presets && T.presets[T.preset]) || "#002060";
-    var root = document.documentElement.style;
-    root.setProperty("--main", main);
-    root.setProperty("--mid", mix(main, "#FFFFFF", T.midMix == null ? 0.55 : T.midMix));
-    root.setProperty("--tint", mix(main, "#FFFFFF", T.tintMix == null ? 0.92 : T.tintMix));
-    root.setProperty("--hover", mix(main, "#000000", T.hoverDarken == null ? 0.12 : T.hoverDarken));
+    var dark = MODE === "dark", el = document.documentElement, root = el.style;
+    var bg = "#10151F", accent = mix(main, "#A9C4FF", 0.92);
+    el.setAttribute("data-theme", MODE);
+    root.setProperty("--main", dark ? accent : main);
+    root.setProperty("--mid", dark ? mix(accent, bg, 0.5) : mix(main, "#FFFFFF", T.midMix == null ? 0.55 : T.midMix));
+    root.setProperty("--tint", dark ? mix(bg, accent, 0.12) : mix(main, "#FFFFFF", T.tintMix == null ? 0.92 : T.tintMix));
+    root.setProperty("--hover", dark ? mix(accent, "#FFFFFF", 0.35) : mix(main, "#000000", T.hoverDarken == null ? 0.12 : T.hoverDarken));
+    var m = document.querySelector('meta[name="color-scheme"]');
+    if (m) m.setAttribute("content", dark ? "dark" : "only light");
+  }
+  function loadMode() {
+    try { MODE = localStorage.getItem("evers-theme") === "dark" ? "dark" : "light"; } catch (e) { MODE = "light"; }
+  }
+  function modeLabel() { return LANG === "en" ? (MODE === "dark" ? "Switch to light theme" : "Switch to dark theme") : (MODE === "dark" ? "화이트 모드로 전환" : "다크 모드로 전환"); }
+  function labelModeButton() {
+    var b = document.getElementById("theme-toggle");
+    if (b) { b.setAttribute("aria-label", modeLabel()); b.setAttribute("title", modeLabel()); }
+  }
+  function toggleMode() {
+    MODE = MODE === "dark" ? "light" : "dark";
+    try { localStorage.setItem("evers-theme", MODE); } catch (e) {}
+    applyTheme(); labelModeButton();
   }
 
   /* ── 언어 ───────────────────────────── */
@@ -41,6 +60,7 @@
     document.documentElement.setAttribute("lang", LANG);
     var b = document.getElementById("lang-toggle");
     if (b) b.textContent = LANG === "ko" ? "EN" : "KO";
+    labelModeButton();
     document.title = pageTitle();
   }
   // 이중언어 텍스트를 <span class="ko"> / <span class="en"> 쌍으로 출력 (CSS 가 표시 언어를 고름)
@@ -87,11 +107,16 @@
         '<a class="brand" href="index.html"><span class="brand-short">' + esc(S.lab.short) + '</span>' +
         '<span class="brand-full">' + bi(S.lab.full) + "</span></a>" +
         '<div class="nav-right"><nav class="site-nav" aria-label="Main"><ul>' + nav + "</ul></nav>" +
+        '<button type="button" class="theme-toggle" id="theme-toggle">' +
+          '<svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
+          '<svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
         '<button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">' + (LANG === "ko" ? "EN" : "KO") + "</button>" +
         (S.affiliationLogo ? '<a class="aff-logo" href="' + esc(safeUrl(S.affiliationUrl || "")) + '" target="_blank" rel="noopener" title="' + esc((S.affiliation && S.affiliation.ko) || "") + '"><img src="' + esc(safeUrl(S.affiliationLogo)) + '" alt="KITECH"></a>' : "") +
         (S.center && S.center.logo ? '<a class="aff-logo aff-logo-2" href="' + esc(safeUrl(S.center.url || "")) + '" target="_blank" rel="noopener" title="' + esc((S.center.name && S.center.name.ko) || "") + '"><img src="' + esc(safeUrl(S.center.logo)) + '" alt="KAMIC"></a>' : "") + "</div>" +
       "</div>";
     document.getElementById("lang-toggle").addEventListener("click", toggleLang);
+    document.getElementById("theme-toggle").addEventListener("click", toggleMode);
+    labelModeButton();
   }
   function renderFooter() {
     var el = document.getElementById("site-footer");
@@ -147,8 +172,8 @@
     pt.innerHTML = '<div class="section-title"><h2>' + bi(P.title) + "</h2></div>" + P.groups.map(function (g) {
       return '<h3 class="partner-group">' + bi(g.title) + '</h3><ul class="partner-grid">' + g.items.map(function (x) {
         var n = typeof x.name === "string" ? x.name : x.name.ko + " (" + x.name.en + ")";
-        return '<li><a' + (x.bg ? ' class="bg-' + esc(x.bg) + '"' : "") + ' href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(n) + '">' +
-          (x.logo ? '<img src="' + esc(safeUrl(x.logo)) + '" alt="' + esc(n) + '" loading="lazy">' : "<span>" + bi(x.name) + "</span>") + "</a></li>";
+        return '<li><a href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(n) + '">' +
+          (x.logo ? '<img src="' + esc(safeUrl(x.logo)) + '" alt="' + esc(n) + '" width="' + (parseInt(x.width, 10) || 140) + '" loading="lazy">' : "<span>" + bi(x.name) + "</span>") + "</a></li>";
       }).join("") + "</ul>";
     }).join("");
   }
@@ -328,6 +353,7 @@
   }
 
   /* ── 실행 ───────────────────────────── */
+  loadMode();
   applyTheme();
   loadLang();
   document.addEventListener("DOMContentLoaded", function () {
